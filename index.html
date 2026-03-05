@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login & Register</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        background: #1e1e2f;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .container {
+        width: 350px;
+        padding: 20px;
+        background: #2a2a40;
+        border-radius: 12px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.4);
+        transition: 0.4s;
+        animation: popup 0.5s ease;
+    }
+
+    @keyframes popup {
+        0% { transform: scale(0.5); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+
+    h2 {
+        text-align: center;
+        color: #fff;
+        margin-bottom: 20px;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 6px;
+        border: none;
+        outline: none;
+    }
+
+    button {
+        width: 100%;
+        padding: 10px;
+        background: #00bcd4;
+        border: none;
+        border-radius: 6px;
+        color: #fff;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    p {
+        color: #ddd;
+        text-align: center;
+        margin-top: 10px;
+    }
+
+    span {
+        color: #00bcd4;
+        cursor: pointer;
+        font-weight: bold;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container" id="box">
+
+    <!-- LOGIN FORM -->
+    <div id="loginPage">
+        <h2>Login</h2>
+        <input type="email" id="loginEmail" placeholder="Email">
+        <input type="password" id="loginPassword" placeholder="Password">
+        <button onclick="login()">Login</button>
+
+        <p>Don't have an account? <span onclick="showRegister()">Register</span></p>
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div id="registerPage" style="display:none;">
+        <h2>Register</h2>
+        <input type="text" id="regName" placeholder="Full Name">
+        <input type="email" id="regEmail" placeholder="Email">
+        <input type="password" id="regPassword" placeholder="Password">
+        <button onclick="register()">Register</button>
+
+        <p>Already have an account? <span onclick="showLogin()">Login</span></p>
+    </div>
+
+</div>
+
+<script>
+    function showRegister() {
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("registerPage").style.display = "block";
+        document.getElementById("box").style.animation = "popup 0.5s ease";
+    }
+
+    function showLogin() {
+        document.getElementById("registerPage").style.display = "none";
+        document.getElementById("loginPage").style.display = "block";
+        document.getElementById("box").style.animation = "popup 0.5s ease";
+    }
+
+    // SAVE REGISTERED DATA
+    function register() {
+        const name = document.getElementById("regName").value;
+        const email = document.getElementById("regEmail").value;
+        const pass = document.getElementById("regPassword").value;
+
+        if (name === "" || email === "" || pass === "") {
+            alert("Please fill all fields");
+            return;
+        }
+
+        // Save to browser local storage
+        localStorage.setItem("savedEmail", email);
+        localStorage.setItem("savedPassword", pass);
+
+        alert("Registration successful! Please login.");
+
+        showLogin(); // Auto open login page
+    }
+
+    // LOGIN CHECK
+    function login() {
+        const email = document.getElementById("loginEmail").value;
+        const pass = document.getElementById("loginPassword").value;
+
+        const savedEmail = localStorage.getItem("savedEmail");
+        const savedPassword = localStorage.getItem("savedPassword");
+
+        if (email === savedEmail && pass === savedPassword) {
+            alert("Login successful!");
+
+            // Go to home page
+            window.location.href = "home.html";
+        } else {
+            alert("Email or password is wrong. Please enter valid email and password.");
+        }
+    }
+</script>
+
+</body>
+</html>
